@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Świat Komputerów</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 50%, #0d1117 100%);
+      border-bottom: 1px solid #00d4ff33;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, #00d4ff0a 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #00d4ff, #7b2fff, #00d4ff);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0%; }
+      100% { background-position: 200%; }
+    }
+
+    header p {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #8892a4;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      background: #111827;
+      border-bottom: 1px solid #1e2a3a;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #8892a4;
+      text-decoration: none;
+      padding: 18px 25px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s, border-bottom 0.3s;
+      border-bottom: 3px solid transparent;
+    }
+
+    nav a:hover {
+      color: #00d4ff;
+      border-bottom: 3px solid #00d4ff;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    section {
+      margin-bottom: 80px;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    section h2 .icon {
+      font-size: 1.6rem;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #00d4ff, #7b2fff);
+      border-radius: 2px;
+      margin-bottom: 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid #1e2a3a;
+      border-radius: 16px;
+      padding: 30px;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #00d4ff55;
+      box-shadow: 0 20px 40px rgba(0, 212, 255, 0.08);
+    }
+
+    .card .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #8892a4;
+      font-size: 0.95rem;
+    }
+
+    .card .badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .card .click-hint {
+      display: block;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #00d4ff99;
+    }
+
+    .badge-blue { background: #00d4ff22; color: #00d4ff; border: 1px solid #00d4ff44; }
+    .badge-purple { background: #7b2fff22; color: #a855f7; border: 1px solid #7b2fff44; }
+    .badge-green { background: #00ff8822; color: #00e676; border: 1px solid #00ff8844; }
+    .badge-orange { background: #ff6b0022; color: #ff9800; border: 1px solid #ff6b0044; }
+
+    /* Szczegółowe sekcje komponentów */
+    .component-detail {
+      background: #111827;
+      border: 1px solid #1e2a3a;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 30px;
+    }
+
+    .component-detail-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #1e2a3a;
+    }
+
+    .component-detail-header .big-icon {
+      font-size: 4rem;
+    }
+
+    .component-detail-header h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .component-detail-header p {
+      color: #8892a4;
+      font-size: 1rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .detail-item {
+      background: #0d1117;
+      border: 1px solid #1e2a3a;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .detail-item h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #00d4ff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .detail-item p {
+      color: #c0c8d8;
+      font-size: 0.95rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #00d4ff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 30px;
+      padding: 8px 16px;
+      border: 1px solid #00d4ff44;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #00d4ff11;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #00d4ff, #7b2fff, #00d4ff);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #00d4ff;
+      box-shadow: 0 0 12px #00d4ff;
+    }
+
+    .timeline-item .year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #00d4ff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p {
+      color: #8892a4;
+      font-size: 0.95rem;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #111827;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #1e2a3a;
+    }
+
+    .specs-table th {
+      background: #1a2234;
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #00d4ff;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .specs-table td {
+      padding: 15px 20px;
+      border-top: 1px solid #1e2a3a;
+      color: #c0c8d8;
+      font-size: 0.95rem;
+    }
+
+    .specs-table tr:hover td {
+      background: #1a2234;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .tip {
+      background: #111827;
+      border: 1px solid #1e2a3a;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .tip:hover {
+      border-color: #7b2fff55;
+    }
+
+    .tip .tip-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00d4ff, #7b2fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .tip h4 {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .tip p {
+      color: #8892a4;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: #111827;
+      border-top: 1px solid #1e2a3a;
+      text-align: center;
+      padding: 40px 20px;
+      color: #4a5568;
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: #00d4ff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Świat Komputerów</h1>
+    <p>Historia, budowa, rodzaje i porady — wszystko o komputerach w jednym miejscu</p>
+  </header>
+
+  <nav>
+    <a href="#komponenty">Komponenty</a>
+    <a href="#rodzaje">Rodzaje</a>
+    <a href="#historia">Historia</a>
+    <a href="#parametry">Parametry</a>
+    <a href="#porady">Porady</a>
+  </nav>
+
+  <main>
+
+    <!-- GŁÓWNE KOMPONENTY -->
+    <section id="komponenty">
+      <h2><span class="icon">🔧</span> Główne komponenty</h2>
+      <div class="section-line"></div>
+      <div class="cards">
+        <a class="card" href="#cpu">
+          <div class="card-icon">🏠</div>
+          <h3>Procesor (CPU)</h3>
+          <p>Mózg komputera. Wykonuje obliczenia i zarządza pracą całego systemu.</p>
+          <span class="badge badge-blue">Intel / AMD</span>
+          <span class="click-hint">→ Kliknij po więcej info</span>
+        </a>
+        <a class="card" href="#gpu">
+          <div class="card-icon">🎮</div>
+          <h3>Karta graficzna (GPU)</h3>
+          <p>Odpowiada za renderowanie obrazu. Kluczowa w grach i grafice 3D.</p>
+          <span class="badge badge-purple">NVIDIA / AMD</span>
+          <span class="click-hint">→ Kliknij po więcej info</span>
+        </a>
+        <a class="card" href="#ram">
+          <div class="card-icon">💾</div>
+          <h3>Pamięć RAM</h3>
+          <p>Tymczasowa pamięć operacyjna. Im więcej RAM, tym lepiej działa wielozadaniowość.</p>
+          <span class="badge badge-green">DDR4 / DDR5</span>
+          <span class="click-hint">→ Kliknij po więcej info</span>
+        </a>
+        <a class="card" href="#ssd">
+          <div class="card-icon">💿</div>
+          <h3>Dysk SSD / HDD</h3>
+          <p>Przechowuje system operacyjny, pliki i gry.</p>
+          <span class="badge badge-orange">NVMe / SATA</span>
+          <span class="click-hint">→ Kliknij po więcej info</span>
+        </a>
+        <a class="card" href="#plyta">
+          <div class="card-icon">🔌</div>
+          <h3>Płyta główna</h3>
+          <p>Łączy wszystkie komponenty. Decyduje o kompatybilności procesora i RAM.</p>
+          <span class="badge badge-blue">ATX / mITX</span>
+          <span class="click-hint">→ Kliknij po więcej info</span>
+        </a>
+        <a class="card" href="#zasilacz">
+          <div class="card-icon">⚡</div>
+          <h3>Zasilacz (PSU)</h3>
+          <p>Dostarcza energię elektryczną dla wszystkich komponentów.</p>
+          <span class="badge badge-purple">80+ Gold</span>
+          <span class="click-hint">→ Kliknij po więcej info</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SZCZEGÓŁY: CPU -->
+    <section id="cpu">
+      <a class="back-btn" href="#komponenty">← Wróć do komponentów</a>
+      <h2><span class="icon">🏠</span> Procesor (CPU)</h2>
+      <div class="section-line"></div>
+      <div class="component-detail">
+        <div class="component-detail-header">
+          <div class="big-icon">🏠</div>
+          <div>
+            <h3>Procesor — mózg komputera</h3>
+            <p>Odpowiada za wykonywanie wszystkich obliczeń i zarządzanie systemem</p>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <h4>Co to jest?</h4>
+            <p>CPU (Central Processing Unit) to główny układ scalony komputera. Przetwarza instrukcje programów i zarządza wszystkimi podzespołami.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Główni producenci</h4>
+            <p>Intel (Core i3/i5/i7/i9) i AMD (Ryzen 3/5/7/9). Konkurują ze sobą pod względem wydajności i ceny.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Ważne parametry</h4>
+            <p>Liczba rdzeni, taktowanie (GHz), pamięć cache, TDP (pobór mocy). Im więcej rdzeni — tym lepsza wielozadaniowość.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Do czego potrzebujesz mocnego CPU?</h4>
+            <p>Programowanie, edycja wideo, gry, renderowanie 3D, praca z dużymi plikami.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Przedział cenowy</h4>
+            <p>Budżetowy: 200-400 zł | Średni: 500-900 zł | Flagowy: 1000-3000 zł</p>
+          </div>
+          <div class="detail-item">
+            <h4>Polecane modele 2024</h4>
+            <p>Intel Core i5-14600K, AMD Ryzen 5 7600X — świetny stosunek ceny do wydajności.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SZCZEGÓŁY: GPU -->
+    <section id="gpu">
+      <a class="back-btn" href="#komponenty">← Wróć do komponentów</a>
+      <h2><span class="icon">🎮</span> Karta graficzna (GPU)</h2>
+      <div class="section-line"></div>
+      <div class="component-detail">
+        <div class="component-detail-header">
+          <div class="big-icon">🎮</div>
+          <div>
+            <h3>Karta graficzna — serce gamingu</h3>
+            <p>Renderuje obraz i obsługuje obliczenia graficzne oraz AI</p>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <h4>Co to jest?</h4>
+            <p>GPU (Graphics Processing Unit) to dedykowany układ do przetwarzania grafiki. Posiada tysiące małych rdzeni działających równolegle.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Główni producenci</h4>
+            <p>NVIDIA (GeForce RTX) i AMD (Radeon RX). NVIDIA dominuje w segmencie high-end i obsługuje technologię DLSS.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Ważne parametry</h4>
+            <p>VRAM (pamięć karty), CUDA cores/Stream Processors, taktowanie, pobór mocy (TDP).</p>
+          </div>
+          <div class="detail-item">
+            <h4>Do czego potrzebujesz mocnego GPU?</h4>
+            <p>Gry w wysokich rozdzielczościach (1080p/1440p/4K), renderowanie, uczenie maszynowe, edycja wideo.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Przedział cenowy</h4>
+            <p>Budżetowa: 500-900 zł | Średnia: 1000-2000 zł | Flagowa: 3000-8000 zł</p>
+          </div>
+          <div class="detail-item">
+            <h4>Polecane modele 2024</h4>
+            <p>RTX 4060 (1080p gaming), RTX 4070 (1440p), RX 7800 XT (świetna alternatywa AMD).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SZCZEGÓŁY: RAM -->
+    <section id="ram">
+      <a class="back-btn" href="#komponenty">← Wróć do komponentów</a>
+      <h2><span class="icon">💾</span> Pamięć RAM</h2>
+      <div class="section-line"></div>
+      <div class="component-detail">
+        <div class="component-detail-header">
+          <div class="big-icon">💾</div>
+          <div>
+            <h3>RAM — pamięć operacyjna</h3>
+            <p>Tymczasowo przechowuje dane używanych programów i systemu</p>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <h4>Co to jest?</h4>
+            <p>RAM (Random Access Memory) to szybka pamięć tymczasowa. Dane w niej są tracone po wyłączeniu komputera.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Typy RAM</h4>
+            <p>DDR4 — standard do 2023. DDR5 — nowszy, szybszy standard. Nie są wzajemnie kompatybilne.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Ile RAM potrzebujesz?</h4>
+            <p>8 GB — biuro i przeglądarka. 16 GB — gry i codzienna praca. 32 GB+ — edycja wideo, programowanie, streaming.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Ważne parametry</h4>
+            <p>Pojemność (GB), częstotliwość (MHz), opóźnienia (CL). Warto mieć dwa kości (dual channel).</p>
+          </div>
+          <div class="detail-item">
+            <h4>Przedział cenowy</h4>
+            <p>8 GB DDR4: 80-120 zł | 16 GB DDR4: 150-250 zł | 32 GB DDR5: 300-500 zł</p>
+          </div>
+          <div class="detail-item">
+            <h4>Polecane zestawy</h4>
+            <p>Kingston Fury Beast 16GB DDR4 3200MHz — dobra jakość w rozsądnej cenie.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SZCZEGÓŁY: SSD -->
+    <section id="ssd">
+      <a class="back-btn" href="#komponenty">← Wróć do komponentów</a>
+      <h2><span class="icon">💿</span> Dysk SSD / HDD</h2>
+      <div class="section-line"></div>
+      <div class="component-detail">
+        <div class="component-detail-header">
+          <div class="big-icon">💿</div>
+          <div>
+            <h3>Dysk — magazyn danych</h3>
+            <p>Trwale przechowuje system, pliki i gry — nawet po wyłączeniu prądu</p>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <h4>SSD vs HDD</h4>
+            <p>SSD — szybki, cichy, droższy za GB. HDD — wolny, głośny, tani za GB. Do systemu zawsze SSD.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Typy SSD</h4>
+            <p>NVMe M.2 — najszybszy (do 7000 MB/s). SATA SSD — wolniejszy ale tani. NVMe jest 5-10x szybszy od SATA.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Ile miejsca potrzebujesz?</h4>
+            <p>256 GB — minimum na system. 512 GB — komfortowo. 1 TB+ — gry, zdjęcia, filmy bez ograniczeń.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Ważne parametry</h4>
+            <p>Pojemność (GB/TB), prędkość odczytu/zapisu (MB/s), typ (NVMe/SATA), żywotność (TBW).</p>
+          </div>
+          <div class="detail-item">
+            <h4>Przedział cenowy</h4>
+            <p>512 GB NVMe: 150-250 zł | 1 TB NVMe: 250-400 zł | 2 TB NVMe: 400-700 zł</p>
+          </div>
+          <div class="detail-item">
+            <h4>Polecane modele</h4>
+            <p>Samsung 980 Pro, WD Black SN850X — topowe dyski NVMe. Kingston NV2 — budżetowa alternatywa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SZCZEGÓŁY: PŁYTA GŁÓWNA -->
+    <section id="plyta">
+      <a class="back-btn" href="#komponenty">← Wróć do komponentów</a>
+      <h2><span class="icon">🔌</span> Płyta główna</h2>
+      <div class="section-line"></div>
+      <div class="component-detail">
+        <div class="component-detail-header">
+          <div class="big-icon">🔌</div>
+          <div>
+            <h3>Płyta główna — kręgosłup komputera</h3>
+            <p>Łączy wszystkie podzespoły i decyduje o możliwościach rozbudowy</p>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <h4>Co to jest?</h4>
+            <p>Płyta główna (motherboard) to duży układ drukowany łączący CPU, RAM, GPU i wszystkie inne komponenty.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Rozmiary płyt</h4>
+            <p>ATX — pełny rozmiar, dużo slotów. mATX — mniejsza, tańsza. ITX — mini, dla małych obudów.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Na co zwrócić uwagę?</h4>
+            <p>Socket (kompatybilność z CPU), chipset, liczba slotów RAM, złącza M.2, porty USB i PCIe.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Kompatybilność</h4>
+            <p>Intel i AMD używają różnych socketów. Przed zakupem sprawdź czy płyta obsługuje Twój procesor.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Przedział cenowy</h4>
+            <p>Budżetowa: 300-500 zł | Średnia: 600-1000 zł | Topowa: 1000-3000 zł</p>
+          </div>
+          <div class="detail-item">
+            <h4>Polecane modele</h4>
+            <p>ASUS ROG Strix B550-F, MSI MAG B650 TOMAHAWK — solidne płyty w rozsądnej cenie.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SZCZEGÓŁY: ZASILACZ -->
+    <section id="zasilacz">
+      <a class="back-btn" href="#komponenty">← Wróć do komponentów</a>
+      <h2><span class="icon">⚡</span> Zasilacz (PSU)</h2>
+      <div class="section-line"></div>
+      <div class="component-detail">
+        <div class="component-detail-header">
+          <div class="big-icon">⚡</div>
+          <div>
+            <h3>Zasilacz — serce energetyczne</h3>
+            <p>Dostarcza stabilne napięcie dla wszystkich komponentów</p>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <h4>Co to jest?</h4>
+            <p>PSU (Power Supply Unit) przekształca prąd z gniazdka na napięcia potrzebne podzespołom (12V, 5V, 3.3V).</p>
+          </div>
+          <div class="detail-item">
+            <h4>Certyfikaty 80 PLUS</h4>
+            <p>White → Bronze → Silver → Gold → Platinum → Titanium. Im wyższy certyfikat, tym mniej energii się marnuje.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Ile watów potrzebujesz?</h4>
+            <p>Biuro: 400-500W. Gaming mid-range: 550-650W. Gaming high-end (RTX 4090): 850-1000W.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Modularny vs niemodularny</h4>
+            <p>Modularny — odłączane kable, lepszy porządek w obudowie. Niemodularny — tańszy, więcej kabli.</p>
+          </div>
+          <div class="detail-item">
+            <h4>Przedział cenowy</h4>
+            <p>650W Gold: 250-400 zł | 750W Gold: 350-500 zł | 1000W Platinum: 600-1000 zł</p>
+          </div>
+          <div class="detail-item">
+            <h4>Polecane modele</h4>
+            <p>Seasonic Focus GX-650, be quiet! Straight Power — niezawodne zasilacze z gwarancją 10 lat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODZAJE -->
+    <section id="rodzaje">
+      <h2><span class="icon">💻</span> Rodzaje komputerów</h2>
+      <div class="section-line"></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🖥️</div>
+          <h3>Komputer stacjonarny</h3>
+          <p>Najwydajniejszy typ. Łatwy do rozbudowy, świetny do gier, pracy kreatywnej i programowania.</p>
+          <span class="badge badge-blue">Wysoka wydajność</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3>Laptop</h3>
+          <p>Przenośny komputer z wbudowaną baterią. Idealny dla studentów i osób pracujących w podróży.</p>
+          <span class="badge badge-green">Mobilność</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">📟</div>
+          <h3>Mini PC</h3>
+          <p>Mały, energooszczędny komputer. Sprawdzi się w biurze, jako centrum multimedialne lub serwer domowy.</p>
+          <span class="badge badge-orange">Kompakt</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">🖱️</div>
+          <h3>All-in-One</h3>
+          <p>Komputer zintegrowany z monitorem. Brak kabli, minimalistyczny wygląd — idealny na biurko.</p>
+          <span class="badge badge-purple">Design</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section id="historia">
+      <h2><span class="icon">📅</span> Historia komputerów</h2>
+      <div class="section-line"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="year">1945</div>
+          <h3>ENIAC — pierwszy komputer elektroniczny</h3>
+          <p>Ważył 30 ton i zajmował całe piętro budynku. Wykonywał 5000 operacji na sekundę.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1971</div>
+          <h3>Intel 4004 — pierwszy mikroprocesor</h3>
+          <p>Cały procesor zmieścił się na jednym chipie. Zrewolucjonizował przemysł elektroniczny.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1981</div>
+          <h3>IBM PC — era komputerów osobistych</h3>
+          <p>IBM wprowadził komputer dla każdego. Powstał standard PC, który obowiązuje do dziś.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1984</div>
+          <h3>Apple Macintosh — GUI dla mas</h3>
+          <p>Pierwszy popularny komputer z graficznym interfejsem użytkownika i myszą.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2006</div>
+          <h3>Era wielordzeniowa</h3>
+          <p>Intel i AMD wprowadzają procesory dwurdzeniowe. Komputery zaczynają prawdziwie wielozadaniowe życie.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2020+</div>
+          <h3>Procesory ARM i AI</h3>
+          <p>Apple M1, AI w GPU, komputery kwantowe — nowa era obliczeń właśnie się zaczyna.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARAMETRY -->
+    <section id="parametry">
+      <h2><span class="icon">📊</span> Popularne parametry techniczne</h2>
+      <div class="section-line"></div>
+      <table class="specs-table">
+        <thead>
+          <tr>
+            <th>Parametr</th>
+            <th>Podstawowy</th>
+            <th>Średni</th>
+            <th>Zaawansowany</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Procesor</td>
+            <td>Intel i3 / Ryzen 3</td>
+            <td>Intel i5 / Ryzen 5</td>
+            <td>Intel i9 / Ryzen 9</td>
+          </tr>
+          <tr>
+            <td>RAM</td>
+            <td>8 GB</td>
+            <td>16 GB</td>
+            <td>32–64 GB</td>
+          </tr>
+          <tr>
+            <td>Dysk SSD</td>
+            <td>256 GB</td>
+            <td>512 GB – 1 TB</td>
+            <td>2 TB+</td>
+          </tr>
+          <tr>
+            <td>Karta graficzna</td>
+            <td>Zintegrowana</td>
+            <td>RTX 3060 / RX 6600</td>
+            <td>RTX 4090 / RX 7900</td>
+          </tr>
+          <tr>
+            <td>Przeznaczenie</td>
+            <td>Biuro, przeglądarka</td>
+            <td>Gry, praca kreatywna</td>
+            <td>4K gaming, AI, rendering</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PORADY -->
+    <section id="porady">
+      <h2><span class="icon">💡</span> Porady dla użytkowników</h2>
+      <div class="section-line"></div>
+      <div class="tips-grid">
+        <div class="tip">
+          <div class="tip-num">01</div>
+          <div>
+            <h4>Regularnie czyść komputer z kurzu</h4>
+            <p>Kurz blokuje chłodzenie i powoduje przegrzewanie. Czyść wnętrze co 6–12 miesięcy sprężonym powietrzem.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">02</div>
+          <div>
+            <h4>Twórz kopie zapasowe danych</h4>
+            <p>Zasada 3-2-1: trzy kopie, na dwóch nośnikach, jedna poza domem (np. w chmurze).</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">03</div>
+          <div>
+            <h4>Aktualizuj system operacyjny</h4>
+            <p>Aktualizacje łatają luki bezpieczeństwa. Włącz automatyczne aktualizacje, by zawsze być chroniony.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">04</div>
+          <div>
+            <h4>Używaj menedżera haseł</h4>
+            <p>Nie używaj tych samych haseł wszędzie. Programy jak Bitwarden przechowają je bezpiecznie.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">05</div>
+          <div>
+            <h4>Monitoruj temperaturę podzespołów</h4>
+            <p>Aplikacje takie jak HWMonitor pokazują temperatury CPU i GPU. Powyżej 90°C to sygnał alarmowy.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">06</div>
+          <div>
+            <h4>Wybieraj SSD zamiast HDD</h4>
+            <p>Dysk SSD przyspiesza uruchamianie systemu i ładowanie gier kilkukrotnie w porównaniu do HDD.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Stworzone z <span>&#10084;</span> dla miłośników technologii &nbsp;|&nbsp; Świat Komputerów &copy; 2026</p>
+  </footer>
+
+</body>
+</html>
